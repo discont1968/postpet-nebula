@@ -1,0 +1,50 @@
+// Material lookup indexed by view-space surface normals. For clear parts,
+// RGB is the scattered/reflected light and A the transmitted-light weight.
+export function studio(){
+ const size=256,out=new Uint8Array(18*size*size*4);
+ const base=[0x61cbff,0x509cee,0xff5a9c,0xff82bb,0xadbcd9,0xf1ba75,0xffffff,0x6493d4,0xb9dcf2,0x233358,0x25468a,0xf4f5ff,0x192655,0xa3b9d5,0xb5e4ff,0xb52c70,0x93c5ff,0xbb7544];
+ const col=base.map(c=>[c>>16,c>>8&255,c&255]);
+ const sat=x=>Math.max(0,Math.min(1,x));
+ const soft=(v,t,w)=>sat((t+w-Math.abs(v))/(2*w));
+ const smooth=(u,v,wx,wy)=>soft(u,wx,.054)*soft(v,wy,.047);
+ for(let i=0;i<65536;i++){
+ let x=(i%256-127.5)/127.5,y=((i>>8)-127.5)/127.5;
+ const d=Math.sqrt(x*x+y*y);if(d>1){x/=d;y/=d}
+ const z=Math.sqrt(Math.max(.00001,1-x*x-y*y)),edge=1-z;
+ const rx=2*x*z,ry=2*y*z,rz=2*z*z-1;
+ const key=sat(-.51*x+.65*y+.58*z),bounce=sat(.83*x-.53*y+.29*z);
+ const white=sat(-.39*x+.55*y+.74*z)**24;
+ const strip=(smooth(rx+.39+ry*.28,ry-.60,.32,.09)*.87+smooth(rx+.78-ry*.2,ry-.12,.035,.55)*.9+smooth(rx-.84+ry*.21,ry-.24,.047,.41)*.93+smooth(rx-.33,ry+.79,.43,.03)*.52)*sat(1+rz*2);
+ const ribbon=(smooth(rx+.66,ry-.05,.075,.7)+smooth(rx-.53,ry+.02,.19,.73))*sat(-rz*3);
+ const glow=sat(rx*.74-ry*.66)**5, rim=edge**2;
+ for(let m=0;m<base.length;m++){
+ const idx=(m<<18)+i*4;
+ let [r,g,b]=col[m],a=0;
+ if(m===0||m===1||m===14||m===16){
+ const density=m===0?.13:m===16?.16:m===14?.13:.31;
+ const scatter=sat(density+.3*edge+.65*rim+.034*key);
+ a=(1-scatter)*255;
+ const glint=smooth(rx+.16+ry*.38,ry-.41,.5,.025)*sat(2*rz)+smooth(rx-.67,ry+.07,.019,.62)*sat(2*rz);
+ const h=strip*79+ribbon*92+white*29+glint*38+rim*12;
+ const shade=1-.54*smooth(ry+.68+rx*.26,rx,.17,.84)*sat(-3*rz)-.51*edge**5-.24*smooth(rx-.87,ry+.24,.073,.48)*sat(rz*8);
+ const band=.5+.5*Math.sin(57*z+rx*7+ry*3);
+ const sheen=28*band*edge+52*rim*Math.pow(band,4);
+ r=(r-44*edge)*scatter*shade+h+glow*38+sheen;
+ g=(g-85*edge)*scatter*shade+h+7*key+sheen;
+ b=b*scatter*(.31+.69*shade)+h+glow*19+sheen;
+ }else if(m===2||m===3||m===15){
+ const k=.77+.24*key-.07*bounce;
+ const sheen=strip*44+white*130+edge*36+23*glow;
+ r=r*k+sheen+25;g=g*k+sheen+19*key;b=b*k+sheen+30;
+ }else if(m===4||m===5||m===13){
+ const k=.42+.45*key+.18*ry+.14*rx+strip*.55+ribbon*.83+.33*rim+.17*Math.sin(ry*15+rx*4);
+ r=r*k+25;g=g*k+24;b=b*k+32;
+ }else{
+ const k=.69+.4*key+.18*bounce;
+ const offset=11*strip+12*white+edge*15;
+ r=r*k+offset;g=g*k+offset;b=b*k+offset;
+ }
+ out[idx]=Math.max(0,Math.min(255,r));out[idx+1]=Math.max(0,Math.min(255,g));out[idx+2]=Math.max(0,Math.min(255,b));out[idx+3]=a;
+ }}
+ return out;
+}
