@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1879" height="414" viewBox="0 -1 1879 414" role="img" aria-label="PostPet">
+  <title>PostPet</title>
+  <defs>
+    <g id="glyphs" fill-rule="evenodd">
+    <path transform="translate(8,7)" d="M0 347V107C0 50 21 3 60 3C88 3 123 28 150 52Q154 56 158 52C184 28 218 3 244 3C285 3 309 67 309 143C309 231 259 283 174 283H119V347Q119 393 73 393H46Q0 393 0 347Z
+  M117 140V192Q117 209 135 209H156Q200 209 200 166Q200 122 156 122H135Q117 122 117 140Z"/>
+    <path transform="translate(340,7)" d="M133 111C220 111 265 164 265 252C265 340 218 396 133 396C47 396 0 340 0 252C0 165 46 111 133 111Z
+  M133 197C101 197 92 218 92 253C92 287 101 310 133 310C165 310 173 287 173 253C173 218 165 197 133 197Z"/>
+    <path transform="translate(637,7)" d="M192 154C203 169 200 186 187 201C176 214 161 214 147 208C127 199 119 194 102 194C87 194 82 204 88 213C93 220 103 222 123 229C183 246 207 267 207 310C207 363 165 396 100 396C63 396 27 384 8 364C-6 348 -3 329 11 314C23 299 38 296 55 304C74 313 89 320 105 320C119 320 125 314 125 305C125 296 117 292 84 283C34 268 4 244 4 198C4 146 48 111 107 111C146 111 175 128 192 154Z"/>
+    <path transform="translate(867,7)" d="M37 119V92Q37 43 85 43H90Q136 43 136 92V119H154Q192 119 192 160V165Q192 205 154 205H136V275Q136 304 162 304Q193 304 193 341V346Q193 393 136 393C72 393 37 364 37 296V205Q0 205 0 166V158Q0 119 37 119Z"/>
+    <path transform="translate(1100,7)" d="M0 346V85Q0 32 54 32H148C231 32 277 84 277 157C277 231 232 283 150 283H108V346Q108 393 62 393H46Q0 393 0 346Z
+  M106 135V195Q106 209 120 209H132Q176 209 176 165Q176 121 132 121H120Q106 121 106 135Z"/>
+    <path transform="translate(1400,7)" d="M249 293C261 303 260 324 247 341C225 374 185 396 134 396C47 396 0 341 0 253C0 169 51 111 132 111C212 111 259 163 259 232Q259 273 217 273H94C99 304 119 315 145 315C167 315 183 309 201 296Q230 276 249 293Z
+  M93 218H170Q169 181 132 181Q100 181 93 218Z"/>
+    <path transform="translate(1677,7)" d="M37 119V92Q37 43 85 43H90Q136 43 136 92V119H154Q192 119 192 160V165Q192 205 154 205H136V275Q136 304 162 304Q193 304 193 341V346Q193 393 136 393C72 393 37 364 37 296V205Q0 205 0 166V158Q0 119 37 119Z"/>
+    </g>
+    <linearGradient id="edge" x1="0" y1="0" x2=".09" y2="1">
+      <stop stop-color="#fa4999"/><stop offset=".36" stop-color="#e70c73"/>
+      <stop offset=".68" stop-color="#ff489c"/><stop offset="1" stop-color="#e00064"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".21" y2="1">
+      <stop stop-color="#ff63af"/><stop offset=".32" stop-color="#ffacd5"/>
+      <stop offset=".61" stop-color="#ffc5e1"/><stop offset=".85" stop-color="#ffb3d6"/>
+      <stop offset="1" stop-color="#ff61a3"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".2" y1="0" x2=".49" y2="1">
+      <stop stop-color="white"/><stop offset=".34" stop-color="#ffdeed" stop-opacity=".86"/>
+      <stop offset=".5" stop-color="white" stop-opacity=".1"/><stop offset=".8" stop-color="white" stop-opacity=".25"/>
+      <stop offset="1" stop-color="white" stop-opacity=".85"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#glyphs" transform="translate(0,3)" fill="none" stroke="#dd1262" stroke-width="10"/>
+    <use xlink:href="#glyphs" fill="url(#face)" fill-opacity=".88" stroke="url(#edge)" stroke-width="15"/>
+    <use xlink:href="#glyphs" fill="none" stroke="url(#light)" stroke-width="4.6" transform="translate(1,1.4)"/>
+  </g>
+</svg>
