@@ -1,35 +1,27 @@
-# PostPet · Nebula
+# PostPet · Nebula ｜ Muse移植用 v15
 
-[端末](https://postpet-nebula-handoff.discont1968.chatgpt.site/?ui=f#device) ／ [部屋](https://postpet-nebula-handoff.discont1968.chatgpt.site/?ui=f#room) ／ [キャラクター](https://postpet-nebula-handoff.discont1968.chatgpt.site/?ui=f#cat)
+[端末](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/#device) ／ [部屋](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/#room) ／ [イベント](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/?tab=events)
 
-Webモック v14（元版 0335e3d）を基にした移植用スナップショット。個人名やメッセージは公開用のサンプルに差し替えています。予定とタスクはデモデータです。実際の家族スペース、実ユーザーの記憶、AIの自動更新には接続していません。
+基準は v14（42b1e36）。この版のソースと dist は Muse 用です。公開用の架空データを使用しています。Muse では既存のデータ取得、AI補完、カードの保存先・参加状態・履歴・話者の設定を維持してください。サンプルの書き込み、初期データ投入、外部送信は行いません。
 
-## 動かす
+## 今後の移植ルール
 
-ビルド済みの dist を静的HTTPサーバーで配信します。依存パッケージのインストールは不要です。
+Muse 用にはデバッグメニュー、旧端末・素材・UI の比較、時刻や表情の強制指定、通知テスト、単体比較ページを含めません。非表示だけにせず、配布用の HTML と JS から分離します。開発用パラメーターでも復活させません。通常の端末・部屋の切り替え、回転、拡大、キャラクターとのやり取り、カードとタブの操作は維持します。
+
+## 移植の範囲
+
+- dist/index.html、dist/postpet-b.webp、dist/line-seed.css と各 woff2 を参照。B案の樹脂ロゴ、LINE Seed JP、白い壁、左上光源、端末と連動する影、選択タブの水色アクリル、印刷した＋を採用。
+- designs.js、wall.js、dist/soft.css、dist/wall.css、dist/product.css で、F案の配置を維持しながら質感を更新。アイコンと文字の配置、選択タブの追従、長文や狭い幅での折り返しを確認。
+- plaque.js、profile.js、product.js で「次の集まり」を描画。ノーマル、表面印刷、直角・面取りなし、スタジオ反射を初期値とする。側面色は内容に連動。dist/plate-optics.png は断面用の参照画像。plate-probe.webp はフォールバック用。傾き、浮遊、低モーション設定、タップ時の該当タブとカードへの遷移を確認。
+- main.js、live.js、room.js、courier.js、behavior.js、chat.js が端末・部屋・しぐさ・発話の接点。水色端末のリアルタイム描画と読み込み失敗時の代替描画を維持。モデル形状の再制作は不要。通知表現は表示のみ。
+- モックはメモリ上のサンプル。既存の Muse 固有機能をデモ実装で置き換えない。フォント等のライセンスは dist/OFL.txt、dist/muse、dist 内を参照。
+
+## 確認方法
+
+展開してルートで次を実行し、http://127.0.0.1:8080/ を開く。ビルド済み dist のみでも配信できます。
 
 ```sh
 python3 -m http.server 8080 --directory dist --bind 127.0.0.1
 ```
 
-ブラウザで http://127.0.0.1:8080/?ui=f#device を開きます。端末を回し、タップで部屋へ。予定当日の演出は `?ui=f&time=plan#room`、車の試作は `?ui=f&pose=ride#cat` で確認できます。
-
-## 移植するときの入口
-
-| ファイル | 役割 |
-| --- | --- |
-| main.js、live.js、light.js | 端末、素材、操作、液晶と部屋の切り替え |
-| room.js、courier.js、ride.js | 部屋とカメラ、Nebulaの造形・表情・持ち物、乗車デモ |
-| behavior.js | 時間帯と予定による行動、割り込み |
-| family.js、chat.js | サンプルカードとカードから取得する発話候補。Muse側のデータとAIに合わせて置き換える箇所 |
-| designs.js、dist/*.css | UIの比較と表示 |
-| model/ | 形状生成と描画、テスト、再ビルド手順 |
-
-## 検証
-
-```sh
-node model/test-behavior.mjs
-node model/test-room.mjs
-```
-
-JSを変更したら npm ci の後、[再ビルド手順](model/README.md) に従って dist/app.js を更新します。アセットとWebAssemblyは dist に含まれます。フォント、Three.js のライセンス表示は dist/muse と dist にあります。
+再ビルドは Node.js 環境で npm ci、npm run build、npm test の順です。配布前に build.mjs で試作用操作の混入を検査します。モデル生成の詳細は model/README.md を参照してください。表示の違いは対象版と再現手順を 07 に、検証結果は 06 と 09 に記録してください。

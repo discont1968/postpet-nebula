@@ -463,6 +463,19 @@ export async function makeRoom(out){
   draw(actors);
   ctx.putImageData(frame,0,0);
   points=pets.map(p=>p.anchor(span));
+  if(life.measure){
+   // Sample the existing raster, so the spill follows the room without a GPU readback.
+   let sum=0;
+   for(let j=0;j<10;j++)for(let i=0;i<10;i++){
+    const offset=4*(Math.floor(H*(.18+.07*j))*W+Math.floor(W*(.18+.07*i)));
+    sum+=frame.data[offset]*.21+frame.data[offset+1]*.72+frame.data[offset+2]*.07;
+   }
+   points.light=sum/25500;
+  }
+  if(life.peek!=null){
+   const v=cat.joints.pawR.getWorldPosition(new Vector3()).applyMatrix4(view);
+   points.contact={x:.5+v.x/span,y:.5-v.y/span*852/736};
+  }
   points.targets=[];
   for(const [name,x,y,z,visible] of [['receive',2.44,.68,2.44,true],['check',.97,1.66,-2.05,pc.visible],['stars',.14,2.59,-2.87,right.visible],['read',-1.77,.62,-.58,true]]){
    if(!visible)continue;

@@ -1,0 +1,12 @@
+import {build} from 'esbuild';
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+await build({entryPoints:['main.js'],bundle:true,minify:true,format:'esm',outfile:'dist/app.js',charset:'utf8'});
+const html=readFileSync('dist/index.html','utf8');
+const bundle=readFileSync('dist/app.js','utf8');
+const markers=['plate-tools','test-plate','data-demo','data-chip','data-time','data-look','data-v=','data-pose','data-face','nebula-controls','rhythm-bar','下部UIを比較','吹き出しの試作','端末の比較','試作メニュー','面取りあり','通知のプレビュー','時間帯のプレビュー','素材を調整','単体写真を比較','6案を並べる','?compare=','?panel='];
+for(const key of markers)assert.ok(!(html+bundle).includes(key),'Review control in Muse build: '+key);
+for(const key of ['postpet-b.webp','plate-optics.png','line-seed.css','mesh.gzdata','room.wasm','raster.wasm','spin/turn0.bin','product.css'])assert.ok(existsSync('dist/'+key),key);
+for(const key of ["light:'studio'","cut:'laser'","shape:'normal'","ink:'print'"])assert.ok(readFileSync('plaque.js','utf8').includes(key),key);
+assert.ok(html.includes('class="product"')&&html.includes('data-resin="ice"'));
+console.log('Muse UI guards passed.');

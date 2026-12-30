@@ -49,7 +49,8 @@ export function conversation(root,notice,reset){
   stamp=key;reset(queue);
   items=first?[...first.lines,...queue.slice(1).flatMap(i=>i.lines.slice(0,2))]:['お手紙、来るかな？','次はどこに行こう？'];
   if(home&&home.when==='2026年12月31日（木） お昼'&&home.place==='びっくりドンキー'&&home.name==='家族でびっくりドンキー'){
-   notice.innerHTML=original.innerHTML;
+   notice.querySelector('.label').innerHTML=original.querySelector('.label').innerHTML;
+   notice.lastElementChild.innerHTML=original.lastElementChild.innerHTML;
   }else{
    const hit=home||first,head=notice.querySelector('.label');
    head.lastChild.textContent=home?'次の集まり':hit?.type===2?'タスク':'気になるイベント';

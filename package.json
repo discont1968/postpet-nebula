@@ -1,1 +1,12 @@
-{"private":true,"type":"module","dependencies":{"three":"0.180.0","esbuild":"0.25.10"}}
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.10"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node model/test-behavior.mjs && node model/test-room.mjs"
+  }
+}

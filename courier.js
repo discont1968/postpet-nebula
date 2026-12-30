@@ -342,6 +342,33 @@ export function courier({actors,group,obj,shape,shadow,view,rot,box}){
   gripPoint.scale.setScalar(Math.max(.001,pose.grip*(1-.48*release)*(1-smooth((release-.88)/.12))));
   ground.scale.x=1.02-lift*.26-hop*.6+.13*nap;
   scene.children.forEach(o=>{if(o.form?.mode===3)o.visible=!riding});
+  // LCD greeting: interpolate the existing rig towards a point on the
+  // viewer's axis, then reach forward twice. No extra character or bitmap.
+  if(pose.peek!=null){
+   const u=pose.peek,k=smooth((u-.12)/1.12)*(1-smooth((u-3.01)/1.14));
+   const knock=c=>Math.exp(-Math.pow((u-c)/.108,2));
+   const reach=knock(1.72)+knock(2.20);
+   const cam=4.1,dy=-.82;
+   const depth=cam*cos(.441)-dy*sin(.441);
+   scene.position.lerp(new Vector3(-depth*sin(az),dy*cos(.441)+cam*sin(.441)-1.45,depth*cos(az)),k);
+   scene.rotation.y+=Math.atan2(sin(-az-scene.rotation.y),cos(-az-scene.rotation.y))*k;
+   scene.scale.setScalar(1+k*1.16);
+   body.rotation.x=-.25*k;
+   body.position.y+=k*(.04*reach-.24+.028*sin(5*u));
+   skull.rotation.y*=1-k;
+   skull.rotation.z+=k*(.1+.065*sin(4*u));
+   skull.rotation.x+=.09*k;
+   ground.visible=k<.06;
+   if(k>.28){
+    arms.visible=gripPoint.visible=false;
+    for(const arm of shoulders)arm.visible=true;
+   }
+   const r=shoulders[1],raise=smooth((u-.88)/.54)*(1-smooth((u-2.42)/.52));
+   r.rotation.x+=(-2.52+.92*reach-r.rotation.x)*raise;
+   r.rotation.z+=(.88+.12*reach-r.rotation.z)*raise;
+   r.position.z+=raise*(30+25*reach);
+   r.scale.y+=.28*raise+.16*reach;
+  }else{scene.scale.setScalar(1);body.rotation.x=0}
   return pose;
  }
  return {scene,unit,tick,joints,attach,anchor(span){

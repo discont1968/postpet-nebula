@@ -119,8 +119,6 @@ const task=`<article class="task" id="payment"><div class="pad">
 const paneNames=['home','events','tasks'];
 export function mountFamily(root,bubble,reduced){
  const url=new URL(location.href);
- const start=paneNames.indexOf(url.searchParams.get('board'));
- const frame=start!==-1;
  const add=label=>'<button class="create" data-act="add">'+icon('plus')+label+'を追加</button>';
  root.innerHTML=`
  <nav aria-label="家族の掲示板">
@@ -132,22 +130,13 @@ export function mountFamily(root,bubble,reduced){
  <section hidden>${add('イベント')}${events.map(eventCard).join('')}</section>
  <section hidden>${add('タスク')}${task}<details hidden><summary>アーカイブを見る</summary></details></section>
  <p class="end">書いたことは、家族みんなの画面にすぐ反映されます。</p>`;
- if(frame){
- document.body.classList.add('board-only');
- const dest=new URL(location.href);dest.searchParams.delete('board');dest.hash='device';
- const bar=document.createElement('div');bar.className='frame-title';
- bar.innerHTML=link(dest.href,icon('back'),'return')+'家族スペース<span aria-hidden="true">'+icon('more')+'</span>';
- const back=bar.querySelector('a');back.target='_self';back.setAttribute('aria-label','端末に戻る');
- root.before(bar);
- const dock=document.createElement('div');dock.className='glass-dock';dock.ariaHidden='true';
- dock.innerHTML=['speech','note','idea','square','family'].map(n=>'<span>'+icon(n)+'</span>').join('');
- root.after(dock)
- }
  const tabs=[...root.querySelectorAll('nav button')],panels=[...root.querySelectorAll('section')];
  function select(i){
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  panels.forEach((p,j)=>p.hidden=i!==j);
- if(frame){const locationNow=new URL(location.href);locationNow.searchParams.set('board',paneNames[i]);history.replaceState(null,'',locationNow)}
+ const current=new URL(location.href);
+ if(i===0)current.searchParams.delete('tab');else current.searchParams.set('tab',paneNames[i]);
+ history.replaceState(null,'',current);
  }
  function counts(){
  panels.forEach((p,i)=>tabs[i].querySelector('small').textContent=p.querySelectorAll(':scope > article:not(.logs)').length);
@@ -159,7 +148,7 @@ export function mountFamily(root,bubble,reduced){
  tabs.forEach((b,i)=>b.onclick=()=>select(i));
  bubble.onclick=()=>{select(0);scrollToCard(root.querySelector('#dinner')||root)};
  root.querySelectorAll('.response').forEach(reaction);
- select(Math.max(0,start,paneNames.indexOf(url.searchParams.get("tab"))));
+ select(Math.max(0,paneNames.indexOf(url.searchParams.get("tab"))));
  const editor=document.createElement('dialog');editor.className='sheet';
  document.body.append(editor);
  function openForm(kind,card,panel){
