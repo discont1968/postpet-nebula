@@ -1,0 +1,27 @@
+body.product dialog.device[open] .turn[data-postchi] {
+  container-type:inline-size;
+  width:min(164vw,calc(100dvh - 90px));
+  isolation:isolate;
+}
+.turn[data-postchi][data-lean]>.room{translate:var(--lean-offset);rotate:var(--lean-roll)}
+.turn[data-postchi]>.pc-face{position:absolute;inset:0;pointer-events:none;z-index:4;font-family:var(--seed,sans-serif)}
+.pc-face[hidden],.pc-face [hidden]{display:none!important}
+.pc-face button{position:relative;pointer-events:auto;border:none;margin:0;padding:0;background:none;color:#193e59;font:inherit;touch-action:none;user-select:none}
+.pc-face button:focus-visible{outline:2px solid #21799d;outline-offset:1px}
+.pc-face .pc-lcd{position:absolute;left:31.3333%;top:40.7333%;width:37.3333%;height:32.2667%;transform:var(--lean-screen,none);display:flex;align-items:end;justify-content:center}
+.pc-face .pc-title{position:absolute;top:2%;left:0;width:100%;text-align:center;font-size:clamp(10px,1.54cqw,12px);font-weight:700;color:#193e59;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-face .pc-icons{display:flex;justify-content:center}
+.pc-icons button{display:grid;place-items:center;min-width:44px;width:6.85cqw;height:44px}
+.pc-icons svg{position:absolute;bottom:calc(2.64cqw - var(--size)/2);--size:clamp(17px,2.81cqw,22px);width:var(--size);height:var(--size);fill:currentColor;stroke:none}
+.pc-icons [aria-pressed=false] path:last-child,.pc-icons [aria-pressed=true] path:first-child{display:none}
+.pc-icons [aria-pressed=true]:after{content:"";position:absolute;bottom:.72cqw;width:13px;height:2.5px;background:#dd2a64}
+.pc-face .pc-keys{position:absolute;inset:0;transform-origin:50% 57.66667%;transform:var(--lean-keys,none)}
+.pc-keys button{position:absolute;top:83.4%;left:40.03333%;width:max(7.8%,44px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.pc-keys button:nth-child(2){left:50%;top:85.66667%}
+.pc-keys button:nth-child(3){left:59.96667%}
+.pc-keys span{position:absolute;left:50%;translate:-50% 0;top:calc(50% + 5.38cqw);font:700 clamp(9px,1.6cqw,15px)/1.1 var(--seed,sans-serif);letter-spacing:.085em;pointer-events:none;text-shadow:0 1px 3px white}
+.pc-face .pc-reader{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;border-radius:6%;background:#ffffff4d;color:#193e59}
+.pc-reader button{width:44px;height:44px;flex:none;font-weight:bold;font-size:20px}
+.pc-reader .pc-name{flex:auto;font-size:clamp(12px,2.2cqw,18px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pc-reader button:disabled{opacity:.45}
+.turn[data-postchi]:has(.pc-icons:not([hidden])) .voice{visibility:hidden}

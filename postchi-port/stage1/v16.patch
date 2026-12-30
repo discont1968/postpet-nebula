@@ -1,0 +1,97 @@
+diff --git a/build.mjs b/build.mjs
+index 2a4c0c7..ef01611 100644
+--- a/build.mjs
++++ b/build.mjs
+@@ -14,3 +14,5 @@ for(const key of ['art/rag.svg','settings.json','settings-header.css','muse/mini
+ for(const key of ["light:'studio'","cut:'laser'","shape:'normal'","ink:'print'"])assert.ok(readFileSync('plaque.js','utf8').includes(key),key);
+ assert.ok(html.includes('class="product"')&&html.includes('data-resin="ice"'));
+ console.log('Muse UI guards passed.');
++copyFileSync('postchi-port/stage1/controls.css','dist/controls.css');
++copyFileSync('postchi-port/v50/letters-src/shop/postchi-c.webp','dist/postchi-c.webp');
+diff --git a/dist/index.html b/dist/index.html
+index f8c37aa..23ae0b2 100644
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -24,7 +24,7 @@
+ <link rel="stylesheet" href="product.css?v=6">
+ <style>body.product main .bubble{margin-block:5cqw 3cqw}dialog.device .turn{width:min(138vw,calc(100dvh - 100px))}</style>
+ <link rel="stylesheet" href="settings-header.css?m=16">
+-</head>
++<link rel="stylesheet" href="controls.css"></head>
+ <body class="product" data-ui="f" data-finish="a" data-white="neutral" data-tint="ice" data-cast="live" data-relief="100" data-resin="ice">
+ <main>
+ <header><h1><img src="postpet-b.webp" width="1140" height="290" alt="PostPet"></h1>
+diff --git a/main.js b/main.js
+index 10ba5fe..ea6e5fb 100644
+--- a/main.js
++++ b/main.js
+@@ -3,7 +3,7 @@ import {projectShell} from './wall.js';
+ import {riding,createLife,situation} from './behavior.js';
+ import {makeRoom} from './room.js';
+ import {conversation} from './chat.js';
+-import {live} from './live.js';
++import {live,connect} from './postchi-port/stage1/adapter.js';
+ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+ const stage=$('.stage'),room=$('.room'),shadow=$('.shadow'),canvas=$('canvas'),modes=$$('header a');
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+@@ -11,7 +11,7 @@ import {mountFamily} from "./family.js";
+ import {decorate} from './designs.js';
+ mountFamily($("#family"),$(".bubble"),reduced);
+ decorate($("#family"));
+-startDevice();
++export const attachPostchi=startDevice();
+ function startDevice(){
+ const project=document.body.dataset.finish?projectShell(shadow,canvas):null;
+ const detail=$('dialog'), zoom=$('.inspect'), large=$('.turn canvas');
+@@ -198,6 +198,15 @@ function drawBlue(target,a){
+ 
+ const img=new Image();img.src='home.png';
+ const decoded=img.decode(),cache=new WeakMap();
++let bridge;
++function attachPostchi({actions,members,ownsDevice}){
++ if(bridge)throw Error('Postchi already attached');
++ const instance=bridge=connect({
++  dialog:detail,logo:document.querySelector('header h1 img'),logoURL:'postchi-c.webp',
++  invalidate(){cache.delete(large);schedule()},actions,members,ownsDevice
++ });
++ return ()=>{if(instance===bridge){bridge=null;instance.destroy()}};
++}
+ let version,renderIce,loadedBlue=false,loadedIce=false;
+ function choose(next){
+  version=next;speed=0;drag=spin=null;
+@@ -219,6 +228,7 @@ function draw(target,a){
+  const area=target.parentElement;
+  const moving=!!(drag||spin||speed||transition&&a!==0);
+  const t=a*Math.PI/72;
++ const cap=target===large&&bridge?bridge.sample(t,version==='ice'&&!!renderIce):null;
+ 
+  let ready=true;
+ 
+@@ -230,7 +240,7 @@ function draw(target,a){
+  ready=!!render;
+  const key=version+'/'+a+'/'+moving;
+  if(ready&&cache.get(target)!==key){
+- render(target,t,moving);
++ render(target,t,moving,cap);
+  cache.set(target,key);
+  }
+  }
+@@ -270,10 +280,10 @@ modes.forEach((a,i)=>a.onclick=e=>{e.preventDefault();go(!i)});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#cat'){open=true;portrait(true);return}if(location.hash==='#back'){studio=false;angle=72;open=false;transition=null;mark();inspect();return}if(detail.open)detail.close();go(location.hash==='#room')});
+ function inspect(){
+  if(open||transition||detail.open)return;
+- speed=0;spin=drag=null;detail.showModal();$('.turn').focus({preventScroll:true});schedule()
++ speed=0;spin=drag=null;if(bridge&&version==='ice'&&location.hash!=='#back')angle=0;detail.showModal();$('.turn').focus({preventScroll:true});schedule()
+ }
+ zoom.onclick=()=>open?portrait(!studio):inspect();$('.close').onclick=()=>detail.close();
+-detail.onclose=()=>{speed=0;spin=drag=null;if(location.hash==='#back')history.replaceState(null,'','#device');schedule()};
++detail.onclose=()=>{bridge?.reset();speed=0;spin=drag=null;if(location.hash==='#back')history.replaceState(null,'','#device');schedule()};
+ function finishPet(){
+  clearTimeout(petTimeout);
+  if(petting){petting=false;needsFrame=true;schedule()}
+@@ -381,4 +391,5 @@ function update(now){
+ choose('ice');
+ mark();
+ if(location.hash==='#back')inspect();
++return attachPostchi;
+ }
