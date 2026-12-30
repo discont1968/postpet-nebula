@@ -9,7 +9,7 @@ svg{width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.8;fill:none;stro
 header{position:relative;z-index:3;justify-content:space-between;padding:8px 4% 0;height:max(52px,13cqw);pointer-events:none}
 .room{pointer-events:none}
 h1{width:36cqw;margin:0}
-h1 img{display:block;width:100%;height:auto}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(.12cqw .25cqw .16cqw #90134440) drop-shadow(.35cqw .6cqw .48cqw #ba20532e) drop-shadow(.48cqw .95cqw .95cqw #32203320)}
 .switch{pointer-events:auto;border-radius:30px;box-shadow:inset 0 0 0 1px #e9e5f7}
 header a{width:44px;height:38px;border-radius:24px;color:#677498}
 header a[aria-current=true]{background:#fff0f8;color:var(--pink)}
