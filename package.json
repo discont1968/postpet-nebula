@@ -7,6 +7,6 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node model/test-behavior.mjs && node model/test-room.mjs"
+    "test": "node model/test-behavior.mjs && node model/test-room.mjs && node settings/test.mjs"
   }
 }

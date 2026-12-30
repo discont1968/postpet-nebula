@@ -1,4 +1,11 @@
-# PostPet · Nebula ｜ Muse移植用 v15
+# PostPet · Nebula ｜ Muse移植用 v16
+
+[設定画面](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v16/?settings=menu) ／ [取扱説明書](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v16/?settings=manual) ／ [移植手順と本文の受け渡し](settings/README.md)
+
+今回は設定UIと紙の取説の表示枠のみが対象です。既存の端末・部屋を保ったまま dist/settings-panel.js を組み込めます。dist/settings-demo.js はブラウザ見本専用です。実データ、ルール本文、許可や配信には接続しません。
+
+## 引き継いだ v15 の基準と検証手順
+
 
 [端末](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/#device) ／ [部屋](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/#room) ／ [イベント](https://postpet-nebula-handoff.discont1968.chatgpt.site/muse-v15/?tab=events)
 
