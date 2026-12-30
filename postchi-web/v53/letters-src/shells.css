@@ -1,0 +1,9 @@
+body.product .viewer .color-key{position:absolute;right:3%;bottom:4%;width:44px;height:44px;color:var(--mute,#516079);z-index:3;touch-action:manipulation;border-radius:50%}
+body.product .viewer .color-key svg{width:23px;height:23px;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.72}
+body.product .viewer .color-key[aria-expanded=true]{background:#e9ecf1;box-shadow:inset 2px 3px 6px #57667a35,inset -2px -2px 4px white;color:#195b7b}
+body.product .viewer:has(.color-key:not([hidden])) .inspect{bottom:calc(4% + 45px)}
+body.product .viewer .color-key[hidden],body.product .viewer.in-hand .color-key{display:none}
+body.product .viewer:is([data-shell=dusk],[data-shell=stars]) .playing:not(.guest) .cap-key span{color:#fff;text-shadow:0 1px 2px #172551}
+/* A due plan lights the plate only. Keep the lens reflections and cast
+   shadow intact, and reserve the antenna pulse for incoming letters. */
+body.product[data-signal=plan] .stage .transmitter{display:none}

@@ -1,0 +1,106 @@
+/* Shelf dimensions at 390px: 182px plinth, 168px card, 150.3px device.
+   Keep the canvas and fallback in one square so lift() uses the same camera. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;margin:-7px -12px 0}
+@media(max-width:370px){.grid{margin-inline:-6px}}
+.pedestal{
+ display:block;min-width:0;padding:8px 7px 0;container-type:inline-size;isolation:isolate;
+ background:var(--matte);box-shadow:var(--card);border-radius:21px;transition:transform .2s ease;
+}
+.pedestal:active{transform:translateY(1px)}
+.sleeve{
+ display:block;
+ filter:drop-shadow(.1px .88px .24px #9da4af) drop-shadow(.35px 1.7px 1.1px #20283547)
+        drop-shadow(2px 4.1px 3px #1a2a4720) drop-shadow(4px 6px 5px #161e360d);
+}
+.package{
+ --accent:#a3b6cc;--pale:#e8ecf3;--key-color:#dc4c83;--deep:#495f7b;
+ display:block;position:relative;overflow:hidden;border-radius:13px 13px 7px 7px;
+ background:var(--grain),linear-gradient(142deg,#fff 30%,#fdfdfd 80%,#f9fafb);
+ box-shadow:inset .6px .9px .7px #fff,inset -.5px -.55px .55px #53627a38;
+ /* Die cut through the backing, independent of the card's display size. */
+ --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 277' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H168V277H0ZM66 9h11q2-4 6-4t6 4h11a3.1 3.1 0 0 1 0 6.2H66a3.1 3.1 0 0 1 0-6.2Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--die) center/100% 100%;mask:var(--die) center/100% 100%;
+}
+.package:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(art/rag.svg) 0 0/153px 153px;mix-blend-mode:multiply;opacity:.065;
+}
+.backing{
+ display:block;position:relative;aspect-ratio:168/219;isolation:isolate;
+ background:var(--grain),linear-gradient(121deg,color-mix(in srgb,var(--pale) 55%,white),var(--pale) 62%,color-mix(in srgb,var(--accent) 55%,var(--pale)));
+}
+.backing:before{
+ content:"";position:absolute;top:26.03%;left:3.57%;width:92.86%;aspect-ratio:1;border-radius:50%;
+ background:linear-gradient(120deg,#ffffffdc,#ffffff63);box-shadow:0 0 0 4px #ffffff51,0 0 0 5px #ffffff90;
+}
+.backing:after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:1.48%;
+ background:linear-gradient(90deg,var(--accent) 75%,var(--key-color) 75%);
+}
+.brand{position:absolute;top:9.13%;left:6.55%;width:41.07%;aspect-ratio:1140/290;background:url(shop/postchi-c.webp) center/contain no-repeat}
+.number{
+ position:absolute;top:8.22%;right:7.14%;display:flex;align-items:baseline;gap:4px;
+ font-weight:700;font-size:clamp(9px,5.95cqi,12px);letter-spacing:.02em;line-height:11.31cqi;color:var(--deep);
+}
+.number strong{font-size:10.71cqi;letter-spacing:.01em}
+.toy{display:block;position:absolute;top:25.11%;left:5.27%;width:89.46%;aspect-ratio:1;pointer-events:none}
+.toy canvas,.toy img{
+ transform:rotate(10deg);
+ filter:drop-shadow(.55px 1.35px 1.2px #101c3e6b) drop-shadow(2.6px 5.4px 3.5px #13284039) drop-shadow(9px 13px 9px #34475d22);
+}
+/* Keep the transparent film separate from the rotating device and its shadow. */
+.blister{
+ position:absolute;top:20.09%;left:5.65%;width:88.69%;aspect-ratio:740/860;
+ background:url(shop/blister.webp) center/contain no-repeat;pointer-events:none;
+}
+/* White label A, measured against a 168px-wide card at 390px. */
+.spoken-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.package-print{
+ display:flex;position:relative;flex-direction:column;justify-content:center;gap:1.786cqi;
+ min-height:34.524cqi;padding:0 7.143%;letter-spacing:.035em;line-height:1.3;
+ color:#203753;text-shadow:0 .23px .37px #25375124;
+}
+.package-name{font-size:clamp(11px,7.44cqi,14px);font-weight:700}
+.package-model{
+ display:flex;align-items:baseline;gap:4.167cqi;
+ color:#546579;font-size:clamp(9px,5.952cqi,11.5px);letter-spacing:.085em;
+}
+.edition{
+ color:#8a6426;letter-spacing:.12em;font-size:clamp(8px,5.06cqi,10px);font-weight:700;
+ padding-left:4.167cqi;border-left:.6px solid #bc934eb0;line-height:1.09;
+}
+/* Decorative bars only. They do not encode a product or purchase ID. */
+.package-print:after{
+ content:"";position:absolute;right:7.143%;bottom:8.185cqi;width:14.881cqi;height:5.952cqi;opacity:.76;
+ background:repeating-linear-gradient(90deg,#364a64 0 1px,transparent 1px 1.94px,#364a64 1.94px 2.4px,
+  transparent 2.4px 3.42px,#364a64 3.42px 4.95px,transparent 4.95px 6px,#364a64 6px 6.45px,transparent 6.45px 7.72px);
+}
+/* Special editions follow product identity even on the mixed owned shelf. */
+[data-print-key=cherry]{--accent:#d64e74;--pale:#ffced5;--deep:#972440}
+[data-print-key=stars]{--deep:#273d82}
+[data-print-key=daisy]{--accent:#279b8c;--pale:#8bdec3;--deep:#156b68}
+[data-print-key=cloud]{--deep:#246095}
+[data-print-key=stars] .backing{background:var(--grain),linear-gradient(151deg,#c4d2fa,#8099df 40%,#374880 96%)}
+[data-print-key=stars] .backing:before{background:linear-gradient(120deg,#ffffffc5,#ffffff45)}
+[data-print-key=cloud] .backing{background:var(--grain),linear-gradient(150deg,#b6e7ff,#69aee8 76%,#83b8df)}
+.motifs{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.package:not([data-print-key=pearl]) .backing:before{width:85.12%;top:26.94%;left:7.44%}
+.package:not([data-print-key=pearl]) .backing:after{background:linear-gradient(111deg,#b78d48 2%,#f9dd9b 27%,#b49047 54%,#fff1b7 79%,#ba914a)}
+.offer{
+ display:flex;align-items:center;gap:5px;margin:0 7px 0 5px;min-height:38px;
+ color:#273c57;font-size:12px;line-height:1.6;white-space:nowrap;
+}
+.offer .pic{width:16px;height:16px;color:#db6294}
+.offer .pic:last-child{width:11px;height:14px;margin-left:3px}
+.offer b{font-size:13px;letter-spacing:.015em;margin-left:auto}
+.offer-state{color:#596273}
+[data-state="使用中"] .offer-state{font-weight:700;color:#ac3363}
+[data-state="所持中"] .offer-state{font-weight:700;color:#16618a}
+@container(max-width:150px){
+ .offer{margin:0 3px;gap:3px;font-size:11px}
+ .offer b{font-size:12px}
+ .offer .pic:last-child{margin-left:0}
+ .package-print{min-height:48px}
+ .package-model{gap:3cqi}
+ .edition{padding-left:3cqi}
+}

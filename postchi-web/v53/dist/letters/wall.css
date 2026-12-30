@@ -1,0 +1,158 @@
+/* Material study. Keep the original F geometry, including line boxes and radii. */
+body[data-finish] { --base:#fff; --control:#586273; --active-ui:#283246 }
+body:is([data-finish=a],[data-finish=c]){
+ --base:#f4f5f7;--ink:#232937;--type:#333945;--navy:var(--ink);
+ --shade:56 65 85;--mute:#5e6676;--paper:var(--base);--tray-text:var(--mute);
+ --edge:rgb(var(--shade)/.13);--tray-line:var(--edge);
+ --tray:rgb(var(--shade)/.045);--accent:#414e64;--hot:#414e64;
+ --light:#fff;--cue:#364054;--cue-soft:#e1e5ec;
+ --bead:linear-gradient(145deg,#ebedf1 3%,#adb4c0 56%,#858fa0);
+ --str:1;
+ --depth:rgb(var(--shade)/calc(.24 * var(--str)));
+ --haze:rgb(var(--shade)/calc(.14 * var(--str)));
+ --occlude:rgb(var(--shade)/calc(.065 * var(--str)));
+ --gleam:rgb(255 255 255 / var(--str));
+ --raised:
+  inset 2px 2px 3px -1px var(--gleam),
+  inset 5px 5px 10px -3px var(--gleam),
+  inset -2px -2px 3px -1px var(--occlude),
+  inset -5px -6px 11px -4px var(--occlude),
+  -6px -7px 12px -4px var(--gleam),-10px -11px 23px -6px var(--gleam),
+  3px 4px 6px -4px var(--haze),7px 9px 14px -5px var(--depth),13px 17px 27px -10px var(--haze);
+ --lift:inset 1.5px 1.5px 3px var(--gleam),inset -2px -2px 4px var(--occlude),
+   -3px -3px 7px var(--gleam),2px 3px 5px -2px var(--haze),5px 6px 10px -3px var(--depth);
+ --groove:inset 2px 3px 5px -2px var(--depth),inset 4px 5px 9px -3px var(--haze),
+   inset -3px -4px 6px -1px var(--gleam),1px 1px 2px var(--gleam);
+ --stamp:inset 1px 1.5px 3px var(--haze),inset -1px -1.5px 3px var(--gleam);
+ --enamel:linear-gradient(123deg,#ffffff64,transparent 33%,rgb(var(--shade)/.018) 83%,#ffffff26),var(--base);
+ --panel:var(--enamel);
+ --main-shadow:var(--raised);
+ --top:linear-gradient(145deg,#fff8,transparent 64%),var(--base);
+ color:var(--ink);background:var(--base);
+}
+body:is([data-finish=a],[data-finish=c])[data-white=warm]{
+ --base:#f6f4f0;--shade:79 67 58;--ink:#302e2b;--type:#3b3937;--mute:#6c665e;
+ --accent:#534d47;--hot:var(--accent);--cue:#464440;--cue-soft:#ebe6df;
+ --bead:linear-gradient(145deg,#f4f0ec,#b7b2ae 56%,#928d89);
+}
+body:is([data-finish=a],[data-finish=c])[data-tint=ice]{
+ --hot:#23628a;--accent:#23628a;--cue:#185679;--cue-soft:#dbeffb;
+ --bead:linear-gradient(145deg,#e3f9ff,#7fcaf4 55%,#529bcc);
+}
+body[data-finish][data-relief="70"]{--str:.7}
+body[data-finish=c]{
+ --dust:url(frost-grain.svg) 0 0 / 102px 102px repeat;
+ --glass:linear-gradient(117deg,#ffffffbe 1%,#ffffff40 22%,#e6edf52b 36%,#ffffff98 57%,#ffffff32 80%,#e0e6ee35),linear-gradient(162deg,#ffffff76,transparent 48%,#ffffff85);
+ --panel:var(--dust),var(--glass),var(--base);
+ --top:var(--dust),linear-gradient(124deg,#fffe,#ffffff75 50%,#fff9),var(--base);
+ --main-shadow:var(--raised),inset 0 0 0 3px var(--base),inset 0 0 0 4px rgb(var(--shade)/.18),
+  inset 0 0 0 5px #fffffff2,inset 1px 3px 6px 3px #ffffffe0,inset -1px -3px 6px 3px #9caabd38;
+ --lift:inset 0 0 0 1px #fffe,inset 1px 2px 2px white,inset -1px -1px 3px var(--haze),0 1px 3px var(--haze),3px 5px 9px -3px var(--depth);
+}
+body[data-finish=f] .shadow canvas{display:none}
+body:is([data-finish=a],[data-finish=c]) .stage .shadow{
+ inset:0 auto auto 50%;width:auto;height:95%;aspect-ratio:1;
+ transform-origin:center;background:none;filter:none;
+}
+body[data-finish]:not([data-finish=f]) .stage:not(.open,.busy){overflow:visible}
+body[data-finish]:not([data-finish=f]) .viewer{mix-blend-mode:multiply}
+body[data-finish]:not([data-finish=f]) .shadow canvas:first-child,
+body[data-finish]:not([data-finish=f]) .shadow.posed:before{
+ position:absolute;inset:6% 0 0 7%;width:100%;height:100%;opacity:.26;filter:blur(3.5cqw);
+}
+body[data-finish]:not([data-finish=f]) .shadow.posed:before{
+ content:'';inset:23% auto auto 27%;width:60%;height:75%;border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
+ background:#34445d;
+}
+body[data-finish]:not([data-finish=f]) .shadow.posed canvas:first-child{display:none}
+body[data-finish]:not([data-finish=f]) .stage .shadow:after{
+ position:absolute;content:'';left:23%;top:20%;width:65%;height:79%;border-radius:50%;
+ transform:scaleX(var(--span,1)) rotate(var(--glint,0deg));filter:blur(1.7cqw);
+ background:radial-gradient(ellipse closest-side,transparent 75%,#65c9f867 86%,#90c7ff35 93%,transparent 100%);
+ mask-image:linear-gradient(135deg,transparent 38%,black 75%,#0009);
+}
+body[data-finish]:not([data-finish=f]) main{overflow-x:clip;overflow-y:visible}
+body[data-finish]:not([data-finish=f]) .stage.open .room{mix-blend-mode:multiply}
+body[data-finish]:not([data-finish=f]) #family{background:transparent}
+body[data-finish]:not([data-finish=f]) :is(.switch,.versions,.rhythm-bar,.poses),
+body[data-finish]:not([data-finish=f]) #family nav{
+ background:linear-gradient(130deg,var(--occlude),transparent 62%),var(--base);
+ box-shadow:var(--groove);
+}
+body[data-finish]:not([data-finish=f]) :is(.switch a,.inspect,.rhythm-note){color:var(--mute)}
+body[data-finish]:not([data-finish=f]) :is(.switch [aria-current=true],.versions [aria-pressed=true],.rhythm-bar [aria-pressed=true],.poses [aria-pressed=true]),
+body[data-finish]:not([data-finish=f]) #family :is(nav .lens,button.create,.finish button:first-child,.answers button[aria-pressed=true]){
+ color:var(--cue);background:var(--top);box-shadow:var(--lift);
+}
+body[data-finish]:not([data-finish=f]) #family :is(article,.logs),
+body[data-finish]:not([data-finish=f]) main .bubble{
+ background:var(--panel);box-shadow:var(--main-shadow);border-color:transparent;
+}
+body[data-finish]:not([data-finish=f]) main .bubble:before{
+ border-color:transparent;background:linear-gradient(135deg,white 4%,var(--base) 65%);
+ box-shadow:-3px -3px 6px -2px var(--gleam);
+}
+body[data-finish=c] main .bubble:before{background:linear-gradient(135deg,#fff,#fbfcfd 60%);box-shadow:-1px -1px 2px var(--occlude)}
+body[data-finish]:not([data-finish=f]) main .bubble .label{background:transparent;color:var(--cue)}
+body[data-finish]:not([data-finish=f]) #family :is(.flag,.author span,.task .flags span,.attend button){
+ background:var(--tray);box-shadow:var(--stamp);color:var(--type);
+}
+body[data-finish]:not([data-finish=f]) #family :is(.flag,nav button):before{background:var(--bead);box-shadow:inset 1px 1px 2px #ffffff8a,inset -1px -1px 2px var(--haze),0 1px 1px var(--haze)}
+body[data-finish]:not([data-finish=f]) #family nav button:not([aria-pressed=true]):before{background:#979fab66;box-shadow:var(--stamp)}
+body[data-finish]:not([data-finish=f]) #family :is(nav button[aria-pressed=true],.favorite[aria-pressed=true],dd.deadline){color:var(--cue)}
+body[data-finish]:not([data-finish=f]) #family :is(.letters,.response,.log){
+ background:linear-gradient(150deg,var(--occlude),transparent 36%),var(--base);box-shadow:var(--groove);
+}
+body[data-finish]:not([data-finish=f]) #family .message p{background:var(--top);box-shadow:var(--lift)}
+body[data-finish]:not([data-finish=f]) #family :is(.attend button[aria-pressed=true],.task .flags span:first-child,.mine p){
+ background:var(--cue-soft);color:var(--cue);
+}
+body[data-finish]:not([data-finish=f]) #family .venue{text-decoration-color:var(--edge)}
+body[data-finish]:not([data-finish=f]) #family button:not(nav button):active,
+body[data-finish]:not([data-finish=f]) main .bubble:active{
+ box-shadow:var(--groove);
+}
+/* The comparison rail is independent of the product controls. */
+body .designs.materials{
+ width:100%;gap:clamp(4px,2cqw,11px);border:0;background:color-mix(in srgb,var(--base) 83%,transparent);
+ -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
+}
+.materials [role=group]{display:flex;gap:1px;background:#44516a0d;border-radius:30px;padding:2px;box-shadow:inset 0 1px 2px #27364c12}
+body[data-finish] .designs.materials button{
+ font:700 clamp(11px,3cqw,13px)/1.2 var(--seed);color:#535e71;padding:0 clamp(5px,2cqw,10px);min-width:0;height:32px;
+}
+body .designs.materials button[aria-pressed=true]{background:white;color:#1a2639;box-shadow:0 1px 4px #28375323}
+body .designs.materials .adjust{width:36px;height:36px;padding:0;background:#3748600d}
+body .designs.materials .adjust svg{width:19px;height:19px;stroke-width:1.65}
+body .designs.materials .adjust[aria-expanded=true]{background:#394354;color:#fff}
+.materials #options{
+ position:absolute;z-index:15;top:100%;right:3.5%;width:min(93%,310px);
+ padding:12px 16px;border-radius:21px;background:#fcfcfdfc;
+ box-shadow:0 0 0 .5px #333b5021,0 7px 18px #27304820,0 20px 50px #29334f12;
+}
+.materials #options.above{top:auto;bottom:100%}
+.materials #options>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px;font-weight:700;color:#32394a}
+.materials #options [role=group]{width:66%}
+body .designs.materials #options button{flex:1;height:34px;padding:0}
+@media(prefers-reduced-motion:no-preference){
+ body[data-finish]:not([data-finish=f]) :is(.versions button,.switch a,.bubble,#family .create){transition:box-shadow .14s ease-out}
+}
+body[data-finish]:not([data-finish=f]) #family .dinner img{mix-blend-mode:multiply}
+body[data-finish] .designs.materials button[data-key]{min-width:0;padding-inline:clamp(5px,2cqw,10px)}
+@container (max-width:345px){
+ body[data-finish] .designs.materials button[data-key]{padding-inline:4px}
+ body[data-finish] .designs.materials{gap:4px}
+}
+
+body[data-finish]:not([data-finish=f]) .shadow .backing{
+ position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:blur(.8cqw)
+}
+body[data-finish]:not([data-finish=f]) .viewer{z-index:1}
+body[data-finish]:not([data-finish=f]) .versions{position:relative;z-index:2}
+body[data-finish=c] #family article:after{
+ content:"";position:absolute;inset:4px;pointer-events:none;border-radius:20px;
+ background:linear-gradient(109deg,transparent 14%,#ffffff35 27%,#ffffff00 41%,transparent 72%,#dbeafb20);
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;padding:3px;box-shadow:inset 1px 1px 2px #fff,inset -1px -1px 1px #a8b6c452;
+}
+body[data-finish=c] #family article{position:relative}

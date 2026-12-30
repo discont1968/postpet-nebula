@@ -1,0 +1,35 @@
+/* LINE Seed JP © LY Corporation, SIL OFL 1.1 (OFL.txt).
+   Keep the mock's current alphabet, kana and kanji in the first two files.
+   Only fetch the extended glyphs if a visitor types other Japanese text. */
+@font-face {
+  font-family: "LINE Seed JP";
+  src: url(regular-ui.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed JP";
+  src: url(bold-ui.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed JP Extra";
+  src: url(regular-extra.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LINE Seed JP Extra";
+  src: url(bold-extra.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --seed: "LINE Seed JP", "LINE Seed JP Extra", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+}
+:root, body[data-ui] { --round: var(--seed); }
+body, .room .voice, .rhythm-note button, .designs button, .gallery a,
+[data-look]:not([data-look=b]) b, body:not([data-ui=b]) #family nav small {
+  font-family: var(--seed);
+}
