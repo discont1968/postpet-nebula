@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f6f8">
+<title>チャーム試着 ｜ Postchi</title>
+<link rel="stylesheet" href="line-seed.css">
+<link rel="stylesheet" href="wall.css">
+<link rel="stylesheet" href="product.css">
+<style>/*study*/</style>
+<body class="product" data-finish="a" data-white="neutral">
+<main>
+<div class="brand"><img src="shop/postchi-c.webp" alt="Postchi"><a href="./" id="home"><span aria-hidden="true">‹</span> 通常画面へ</a></div>
+<div class="headline"><h1>チャーム試着</h1><span id="composition"></span></div>
+<div id="stage">
+<div id="frame"><canvas id="model" tabindex="0" role="img" aria-label="アイスブルーの試着用端末。左右のドラッグまたは矢印キーで回転"></canvas><canvas id="overlay" aria-hidden="true" hidden></canvas></div>
+<span id="busy" role="status">準備中…</span>
+</div>
+<div class="options">
+<div class="tools"><button id="front">正面</button><span>左右にドラッグで回転</span><button id="zoom" aria-pressed="false">拡大</button></div>
+<details id="dev"><summary>構図を比較　・　保存なし</summary>
+<div class="group" role="group" aria-label="構図">
+<button data-composition="1">余白</button><button data-composition="2">肩沿い</button>
+<button data-composition="3">展示</button><button data-composition="4">原寸</button>
+</div>
+<div id="threads">
+<div class="label"><b>ヒートンのねじ</b><span>透明アクリルで比較</span></div>
+<div class="group" role="group" aria-label="ヒートンのねじ">
+<button data-thread="short">短く留める</button><button data-thread="deep">深く留める</button>
+</div>
+</div>
+<div class="label"><b>留め具</b><span>旧サンプルを含む</span></div>
+<div class="group" id="fittings" role="group" aria-label="留め具">
+<button data-key="A"><b>A</b>黒コード</button>
+<button data-key="B"><b>B</b>赤リング</button>
+<button data-key="C"><b>C</b>銀チェーン</button>
+</div>
+<div id="lengths">
+<div class="label"><b>チェーンの長さ</b><span>開発用比較</span></div>
+<div class="group" role="group" aria-label="チェーンの長さ">
+<button data-length="1">1.0倍</button><button data-length="1.25">1.25倍</button><button data-length="1.5">1.5倍</button>
+</div>
+</div>
+</details>
+<div id="material">
+<div class="label"><b>Nebula の素材</b><output id="choice" aria-live="polite"></output></div>
+<div class="group" role="group" aria-label="先頭のチャームの素材">
+<button data-finish="0">乳白アクリル</button><button data-finish="1">透明アクリル</button><button data-finish="2">メタリック</button>
+</div>
+<div class="label"><b>フィギュアの大きさ</b><span id="scale-note">原寸は前回の試作</span></div>
+<div class="group" role="group" aria-label="フィギュアの大きさ">
+<button data-scale="1">1倍</button><button data-scale="2">2倍</button><button data-scale="3">3倍</button>
+</div>
+</div><div class="label"><b>チャームの数</b><span id="hint"></span></div>
+<div class="group" id="counts" role="group" aria-label="チャームの数">
+<button data-count="0">0個</button><button data-count="1">1個</button><button data-count="2">2個</button><button data-count="3">3個</button>
+</div>
+</div>
+</main>
+<script type="module" src="charm-study.js"></script>
+</body></html>
