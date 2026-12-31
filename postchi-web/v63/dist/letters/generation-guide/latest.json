@@ -1,0 +1,15 @@
+{
+  "version": "v0.3",
+  "date": "2026-12-31",
+  "state": "draft",
+  "productionReady": false,
+  "activePromptVersion": "G01.illustration.v0.3",
+  "activeQaVersion": "QA-02",
+  "consecutivePasses": 0,
+  "requiredPasses": 2,
+  "autoSelect": false,
+  "html": "/letters/generation-guide/v0.3/",
+  "rules": "/letters/generation-guide/v0.3/rules.json",
+  "sha256": "92d8f5caf94f640a955fa4bcc9a89b386ec856c1fef3482d54cf6cb6100f7ff4",
+  "schema": "/letters/generation-guide/v0.3/schema.json"
+}
