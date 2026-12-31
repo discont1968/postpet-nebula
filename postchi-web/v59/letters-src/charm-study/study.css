@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+body.product[data-finish=a][data-white=neutral]{margin:0;background:var(--matte);font:700 15px/1.35 "LINE Seed JP",sans-serif;color:#263954;-webkit-text-size-adjust:100%}
+main{margin:auto;max-width:460px;container-type:inline-size;padding:calc(8px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom))}
+.brand,.headline,.label,.tools{display:flex;align-items:center;justify-content:space-between}
+.brand,.headline,.options{margin:0 5%}
+.brand img{width:33%;filter:drop-shadow(1px 2px 2px #80234034)}
+button,a{font:inherit;text-decoration:none;color:inherit;touch-action:manipulation;cursor:pointer;background:var(--top);border:0;box-shadow:var(--main-shadow);border-radius:26px;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #087eb1;outline-offset:2px}
+button:active,a:active{box-shadow:inset 1px 2px 4px #36456430,1px 1px 1px white}
+#home{font-size:13px}#home span{font:24px/1 sans-serif}
+.headline{padding:clamp(8px,2.6svh,24px) 0 0}h1{font-size:clamp(17px,5cqw,21px);margin:0;letter-spacing:.04em}
+.headline span,.tools span{font-size:clamp(11px,3.2cqw,14px);font-weight:400;color:#445975}
+#stage{position:relative;height:min(99cqw,calc(100svh - var(--reserved,358px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-height:65cqw;isolation:isolate;overflow:clip}
+#frame{position:absolute;display:block;top:50%;left:50%;height:93%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(13deg);touch-action:none;cursor:grab;filter:drop-shadow(1px 3px 3px #21354929) drop-shadow(9px 14px 10px #38436626) drop-shadow(13px 20px 15px #37405520)}
+#frame:active{cursor:grabbing}
+#busy{position:absolute;top:40%;width:100%;text-align:center;padding:0 20px}
+.tools{margin:1.5cqw 0 0}.tools button{min-width:65px;font-size:14px;color:#165777}
+.label{margin:clamp(10px,2.6svh,22px) 3px 8px;font-size:14px}
+output{font-size:13px;color:#08648c}
+.group{display:flex;align-items:stretch;padding:4px;border-radius:32px;background:#e8ebf0;box-shadow:inset 1px 2px 4px #36456430,1px 1px 1px white}
+.group button{flex:1;min-width:0;box-shadow:none;background:none;padding:0;gap:4px;font-size:clamp(12px,3.3cqw,15px);white-space:nowrap}
+.group b{font-size:1.1em}
+.group button[aria-pressed=true],#zoom[aria-pressed=true]{background:linear-gradient(160deg,#0a90c6,#096791);color:white;box-shadow:inset 1px 2px 2px #fff7,inset -1px -2px 3px #03426189,1px 3px 5px #19385841}
+#counts button{font-size:16px}
+@media(max-height:660px){#stage{--reserved:320px}.headline{padding-top:6px}.label{margin:9px 3px 6px}.tools{margin:0}}
+
+#model[hidden]{display:none}
+#stage:not(.zoom){mask-image:linear-gradient(#000 96%,transparent)}
+
+#lengths span{font-size:12px;color:#526980;font-weight:400}
+.label{margin:clamp(7px,1.6svh,16px) 3px 5px}
+#stage{--reserved:425px}
+@media(max-height:740px){
+ #stage{--reserved:396px;min-height:160px}
+ .headline{padding-top:5px}.label{margin:6px 3px 3px}.tools{margin:0}
+ main{padding-bottom:4px}
+}
+@media(max-height:610px){
+ main{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .headline{padding-top:0}.label{font-size:12px;margin:4px 2px 2px}
+ #stage{--reserved:355px;min-height:146px}
+ .group{padding:2px}.tools button{font-size:12px}
+}
+
+#scale-note,#hint,#dev span{font-weight:400;font-size:12px;color:#526980}
+#dev summary{cursor:pointer;line-height:44px;font-size:12px;text-align:center;color:#49607e}
+#model,#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#overlay{left:var(--shift,0%)}
+#stage{--reserved:496px;min-height:164px;touch-action:none}
+@media(max-height:740px){#stage{--reserved:430px}}
+@media(max-height:610px){#stage{--reserved:401px;min-height:146px}}
+/* The mould origin (0,0,0) is 0.23/3 below the canvas centre.
+   Use that point for both the pivot and the layout anchor. The position,
+   scale and clipping window are independent of accessories and yaw. */
+#stage{--size:66cqw;--extra:0px;--magnify:1}
+#stage[data-view="2"]{--size:72cqw}
+#stage[data-view="3"]{--size:73cqw;--extra:6cqw}
+#stage[data-view="4"]{--size:78cqw}
+#stage.zoom{--magnify:1.18}
+#stage #frame{top:54%;transform-origin:50% 57.6666667%;height:min(var(--size),calc(100% + var(--extra)));transform:translate(-50%,-57.6666667%) rotate(13deg) scale(var(--magnify))}
+#stage[data-view="3"]{overflow-clip-margin:3cqw;mask-image:linear-gradient(#000 88%,transparent);mask-clip:no-clip;mask-size:100% calc(100% + 6cqw);mask-position:center}
+#composition{letter-spacing:.04em}
