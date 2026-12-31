@@ -1,0 +1,50 @@
+diff --git a/main.js b/main.js
+index 10ba5fe..cb2995d 100644
+--- a/main.js
++++ b/main.js
+@@ -11,7 +11,7 @@ import {mountFamily} from "./family.js";
+ import {decorate} from './designs.js';
+ mountFamily($("#family"),$(".bubble"),reduced);
+ decorate($("#family"));
+-startDevice();
++export const attachPostchiUI=startDevice();
+ function startDevice(){
+ const project=document.body.dataset.finish?projectShell(shadow,canvas):null;
+ const detail=$('dialog'), zoom=$('.inspect'), large=$('.turn canvas');
+@@ -215,6 +215,7 @@ function choose(next){
+  }
+  schedule()
+ }
++let skin;
+ function draw(target,a){
+  const area=target.parentElement;
+  const moving=!!(drag||spin||speed||transition&&a!==0);
+@@ -226,11 +227,12 @@ function draw(target,a){
+  cache.delete(target);ready=drawBlue(target,a);
+  }else{
+  lastFrame.delete(target);
++ const overlay=target===large&&skin;
+  const render=renderIce;
+  ready=!!render;
+  const key=version+'/'+a+'/'+moving;
+  if(ready&&cache.get(target)!==key){
+- render(target,t,moving);
++ if(!overlay||!overlay.draw(t,moving))render(target,t,moving);
+  cache.set(target,key);
+  }
+  }
+@@ -381,4 +383,14 @@ function update(now){
+ choose('ice');
+ mark();
+ if(location.hash==='#back')inspect();
++return mount=>{
++ if(skin||version!=='ice'||!renderIce)throw Error('Ice not ready');
++ const invalidate=()=>{cache.delete(large);schedule()};
++ const view=skin=mount({canvas:large,logo:$('header h1 img'),invalidate});
++ invalidate();
++ return {view,detach(){
++  if(skin!==view)return;
++  skin=null;view.destroy();invalidate();
++ }};
++};
+ }
