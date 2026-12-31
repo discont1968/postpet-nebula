@@ -1,0 +1,10 @@
+body.product[data-finish=a][data-resin][data-ui=f] #family nav{grid-template-columns:1fr 1fr 1.66fr}
+body.product #family{padding-bottom:max(46px,env(safe-area-inset-bottom))}
+.viewer .read-shelf{display:none;position:absolute;z-index:6;bottom:1%;left:4%;height:38px;padding:0 14px;font-size:14px;color:var(--cue);gap:7px;border-radius:20px;background:var(--top);box-shadow:var(--lift);font-weight:700}
+.viewer:has(.stage.open:not(.studio)) .read-shelf{display:flex}
+body.product header .switch{margin-left:auto}
+body.product header .pp-settings{pointer-events:auto;width:40px;height:40px;border-radius:50%;margin-left:13px;color:var(--cue);background:var(--top);box-shadow:var(--lift);position:relative}
+body.product header .pp-settings svg{width:21px;height:21px;stroke-linecap:round;stroke-linejoin:round}
+body.product header .pp-settings:after{content:"";position:absolute;inset:-2px}
+body.product header .pp-settings:active{box-shadow:var(--groove);transform:translateY(1px)}
+html.pp-panel-open{overflow:hidden}
