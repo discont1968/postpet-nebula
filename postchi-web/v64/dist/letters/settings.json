@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-preview",
+  "precedence": ["museConsent", "memberSettings", "avatarRules"],
+  "groups": [
+    {"id":"sharing","name":"近況と共有","rows":[
+      {"key":"calendar","label":"カレンダー","help":"予定から手紙の話題を見つけます。","default":false},
+      {"key":"photos","label":"写真","help":"写真から話題を見つけます。手紙にはイラストを添えます。","default":false},
+      {"key":"conversation","label":"Museとの会話","help":"会話の中から家族に伝えたい話題を探します。","default":false}
+    ]},
+    {"id":"delivery","name":"手紙の届け方","choice":{
+      "key":"deliveryMode","default":"review","options":[
+        {"value":"manual","label":"自分で届ける","help":"自分で書き始めた手紙だけを届けます。"},
+        {"value":"review","label":"届ける前に確認","help":"Nebulaが下書きを用意し、あなたの確認を待ちます。"},
+        {"value":"auto","label":"Nebulaにおまかせ","help":"許可した範囲で、確認を待たずに手紙を届けます。"}
+      ]},
+      "rows":[
+        {"key":"autoReply","label":"自動で返事を書く","help":"届いた手紙にNebulaが自分の言葉で返事を書きます。","default":false},
+        {"key":"autoAlbum","label":"アルバムに自動で残す","help":"手紙を部屋の本棚にあるアルバムに加えます。","default":false}
+      ]},
+    {"id":"family","name":"家族と訪問","rows":[
+      {"key":"visits","label":"家族の訪問を受け入れる","help":"家族のアバターがあなたの部屋に遊びに来られます。","default":false}
+    ]},
+    {"id":"alerts","name":"通知","rows":[
+      {"key":"letterAlert","label":"お手紙が届いたとき","default":true},
+      {"key":"eventAlert","label":"イベントの締切前","default":false},
+      {"key":"dayAlert","label":"集まりの当日","default":true},
+      {"key":"quiet","label":"おやすみ時間","help":"この時間帯は通知音を鳴らしません。","default":false}
+    ],"times":[{"key":"from","label":"開始","default":"22:00"},{"key":"to","label":"終了","default":"07:00"}]}
+  ],
+  "manual":{"version":null,"history":[],"chapters":[
+    {"id":"personality","title":"人格","topic":"性格と話し方","body":null},
+    {"id":"messages","title":"伝言","topic":"本人の言葉とペットの感想","body":null},
+    {"id":"behavior","title":"行動","topic":"手紙を届けるとき、訪問するとき","body":null},
+    {"id":"sharing","title":"共有","topic":"家族に伝えてよいこと","body":null},
+    {"id":"motion","title":"演出","topic":"部屋でのしぐさと表情","body":null}
+  ]}
+}

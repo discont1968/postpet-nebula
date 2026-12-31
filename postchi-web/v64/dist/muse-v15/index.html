@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="postpet-release" content="muse-v15">
+<link rel="preload" href="plate-optics.png" as="image">
+<title>PostPet</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="bold-ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="regular-ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="home.png">
+<link rel="stylesheet" href="app.css?m=12">
+<link rel="stylesheet" href="family.css?m=5">
+<link rel="stylesheet" href="designs.css?m=7">
+<link rel="stylesheet" href="liquid.css?m=8">
+<link rel="stylesheet" href="acrylic.css?m=10">
+<link rel="stylesheet" href="soft.css?m=10">
+<link rel="stylesheet" href="room.css?m=14">
+<link rel="stylesheet" href="line-seed.css">
+<link rel="stylesheet" href="frost.css?v=1">
+<link rel="stylesheet" href="wall.css?v=2">
+<link rel="stylesheet" href="product.css?v=6">
+<style>body.product main .bubble{margin-block:5cqw 3cqw}dialog.device .turn{width:min(138vw,calc(100dvh - 100px))}</style>
+</head>
+<body class="product" data-ui="f" data-finish="a" data-white="neutral" data-tint="ice" data-cast="live" data-relief="100" data-resin="ice">
+<main>
+<header><h1><img src="postpet-b.webp" width="1140" height="290" alt="PostPet"></h1>
+<div class="switch">
+<a href="#room" title="部屋" aria-label="部屋"><svg viewBox="0 0 24 24"><path d="M2 8 12 3l10 5v9l-10 5-10-5zM2 8l10 5 10-5M12 13v9m0-19v5"/></svg></a>
+<a href="#device" title="端末" aria-label="端末"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 12 4 17c1 7 15 7 16 0 1-5-3-13-8-13Zm1 0 2-2"/><rect x="8" y="9" width="8" height="6" rx="1"/><path d="M9 18h.1m3 0h.1m3 0h.1"/></svg></a>
+</div></header>
+<div class="viewer"><button class="stage" aria-label="端末を回す、タップで部屋へ" draggable="false">
+<div class="shadow"></div>
+<canvas width="1100" height="1100"></canvas>
+<div class="room" hidden><canvas class="scene" width="426" height="368"></canvas><span class="voice"></span></div>
+</button>
+<button class="inspect" title="端末を拡大" aria-label="端末を拡大"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button></div>
+<button class="bubble">
+<span class="label"><svg viewBox="0 0 18 14"><path d="M1 1h16v12H1zM2 2l7 6 7-6"/></svg>次の集まり</span>
+<span>12月31日は家族で<br>びっくりドンキーにゃ！楽しみにゃん</span>
+</button>
+<div id="family"></div>
+</main>
+<dialog class="device" aria-label="端末の詳細"><button class="close" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button><div class="turn" tabindex="0" aria-label="左右にドラッグして回転"><canvas width="1320" height="1320"></canvas></div></dialog>
+<script type="module" src="app.js?m=15"></script>
+</body></html>

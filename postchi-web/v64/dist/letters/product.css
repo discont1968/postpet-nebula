@@ -1,0 +1,131 @@
+/* One orthographic light from upper left. Keep F dimensions, type and spacing. */
+body.product[data-finish=a][data-white=neutral]{
+ --base:#f5f6f8;--shade:53 62 82;--ink:#242d3b;--navy:var(--ink);--type:#313c4c;
+ --mute:#596273;--tray-text:var(--mute);--edge:#3846651c;--tray-line:var(--edge);
+ --grain:url(frost-grain.svg) 0 0 / 92px 92px repeat;
+ --matte:var(--grain),var(--base);--top:var(--grain),#fbfbfc;
+ --panel:var(--matte);--paper:var(--base);
+ --key:rgb(var(--shade)/.18);
+ --main-shadow:inset 0 1px .5px #fff,inset 1px 0 1px #ffffffbf,inset -.75px -1px .65px #26324b0b,
+    .7px 1.4px 1px #dce0e6,1px 2px 1.8px #717d9115,
+    3px 5px 7px -3px #27345029,6px 9px 18px -5px #313e5c1d,12px 16px 30px -11px #2029440c,
+    -6px -6px 11px -3px white,-13px -13px 23px -9px #fffe;
+ --card:inset 0 1px .7px #fff,inset 1px 0 1px #fffe,inset -1px -1px .8px #40537109,
+    .5px 1px 1px #dfe3e9,2px 3px 4px -2px #27344b1c,5px 7px 13px -5px #27345123,
+    11px 13px 28px -9px #30395410,-5px -5px 10px -3px white,-11px -12px 21px -6px #fffd;
+ --lift:inset 0 1px 1px white,inset 1px 0 1px #fffe,inset -1px -1px 1px #53617b0a,
+    .5px 1.4px .7px #dbdee5,.6px 2px 2px #313c571c,3px 5px 8px -2px #303e582a,7px 10px 17px -5px #37445a13,-5px -5px 11px -1px #fffe;
+ --groove:inset 1px 1.5px 2px #29334c17,inset 3px 4px 6px -2px #27345231,inset 6px 7px 13px -5px #26314f17,inset -4px -5px 7px -2px white,0 1px 1px white;
+ --recess:inset .8px 1px 2px #28345112,inset 2px 3px 5px -2px #29374a21,inset -3px -4px 6px -2px #fffd,0 1px 1px #fff;
+ --hot:#205f7d;--cue:#205775;--accent:#205775;
+ background:var(--matte);
+}
+.product #family{font-variant-numeric:tabular-nums}
+body.product[data-finish=a][data-resin][data-ui=f] #family article{box-shadow:var(--card)}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.letters,.response,.log){
+ background:var(--grain),#f0f2f5;box-shadow:var(--recess)
+}
+body.product[data-finish=a][data-resin][data-ui=f] #family .log{background:var(--matte)}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.message p,.flag,.author span,.task .flags span){
+ box-shadow:none;background:#e8ecf1;color:var(--type)
+}
+body.product[data-finish=a][data-resin][data-ui=f] #family .message p{background:#fcfcfd}
+body.product[data-finish=a][data-resin][data-ui=f] #family .mine p{background:#e2eff8}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.task .flags span:first-child,.attend button[aria-pressed=true]){background:#dfedf7;color:#1d546e}
+body.product[data-finish=a][data-resin][data-ui=f] #family .flag:before{display:none}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.create,.finish button:first-child) svg{
+ background:none;box-shadow:none;color:inherit;stroke:currentColor
+}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.create,.finish button:first-child){box-shadow:var(--main-shadow);background:var(--top);color:var(--cue)}
+body.product[data-finish=a][data-resin][data-ui=f] #family :is(.attend button,.answers button[aria-pressed=true]){box-shadow:var(--lift)}
+body.product[data-finish=a] main .bubble:before{background:var(--matte);border-color:transparent;border-radius:2px;box-shadow:inset 1px 1px .6px white,-3px -3px 6px #fffb}
+body.product[data-finish=a] main .bubble .label{color:var(--cue)}
+body.product[data-finish=a][data-resin][data-ui=f] #family .actions button{color:var(--mute)}
+body.product[data-finish=a][data-resin][data-ui=f] #family .favorite[aria-pressed=true]{color:#ae3266}
+/* Machined acrylic insert with a satin face, clear meniscus and dyed end grain. */
+body.product[data-resin=ice],.product [data-chip=ice]{--dye:15 115 164;--pool:22 152 219;--rim-dye:5 86 143;--flash:156 239 255}
+body.product[data-resin=cobalt],.product [data-chip=cobalt]{--dye:52 64 222;--pool:50 68 248;--rim-dye:29 33 165;--flash:157 191 255}
+body.product[data-resin=pink],.product [data-chip=pink]{--dye:195 47 114;--pool:249 75 152;--rim-dye:149 30 84;--flash:255 186 225}
+body.product[data-finish=a][data-resin][data-ui=f] #family nav{background:var(--grain),#eceef1;box-shadow:var(--groove)}
+body.product[data-finish=a][data-resin][data-ui=f] #family nav button:before{display:none}
+body.product[data-finish=a][data-resin][data-ui=f] #family nav button{color:#515d6c;text-shadow:none;transition:color .14s linear}
+body.product[data-finish=a][data-resin][data-ui=f] #family nav button[aria-pressed=true]{color:white}
+body.product #family nav button small{opacity:1}
+body.product[data-finish=a][data-resin][data-ui=f] #family nav .lens{
+ pointer-events:none;
+ background:var(--grain),linear-gradient(1.5deg,rgb(var(--flash)/.16),transparent 36%,transparent 82%,rgb(var(--flash)/.13)),
+  linear-gradient(0deg,rgb(var(--pool)/.32),transparent 15%,transparent 85%,rgb(var(--pool)/.26)),rgb(var(--dye));
+ box-shadow:inset 0 .8px 1px #efffffeb,inset 1px 0 1px #ffffff89,inset 0 -1.1px .9px rgb(var(--rim-dye)/.88),
+    inset 0 -2.4px 1px rgb(var(--flash)/.44),inset 0 0 4px 1.4px rgb(var(--pool)/.9),
+    0 0 0 .55px rgb(var(--rim-dye)/.46),0 1px 1px rgb(var(--rim-dye)/.45),1px 2px 3px #222c492b,
+    2px 4px 7px -2px rgb(var(--pool)/.39),3px 7px 12px -6px rgb(var(--pool)/.36);
+ transition:transform .3s cubic-bezier(.2,.78,.24,1.045),width .3s cubic-bezier(.2,.78,.24,1.045),translate .16s ease-out;
+}
+body.product #family nav .lens:after{
+ content:'';position:absolute;inset:1px 4px auto;height:21%;pointer-events:none;
+ border-radius:40px 40px 60% 50%;background:linear-gradient(173deg,#ffffff70,transparent 40%);
+ mask-image:linear-gradient(90deg,transparent 1%,black 14%,transparent 90%);
+}
+body.product #family nav:has(button:active) .lens{translate:0 1px;filter:brightness(.96)}
+body.product[data-finish=a] :is(main .bubble,#family .create,#family .finish button:first-child,#family .attend button,#family .answers button,.versions button,.switch a){
+ transition:translate .19s cubic-bezier(.18,.82,.27,1.28),box-shadow .17s ease-out
+}
+body.product[data-finish=a] :is(main .bubble,#family .create,#family .finish button:first-child,#family .attend button,#family .answers button,.versions button,.switch a):active{
+ translate:0 1.6px;box-shadow:var(--recess);transition-duration:.055s
+}
+.product .signal-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+/* Polished light pipe on the notification plate. */
+.product .bubble .label:after{
+ content:'';width:8px;height:8px;border-radius:50%;margin-left:2px;
+ background:radial-gradient(circle at 34% 24%,white 3%,#ffffff80 19%,#8d9caf80 61%,#d6dce3 83%);
+ box-shadow:0 .6px 1px #fffe,inset 0 1px 2px #4c556c73,0 0 0 .6px #55637351;
+}
+.product[data-signal=letter]{--led:255 57 146}
+.product[data-signal=plan]{--led:64 188 255}
+.product[data-signal]:not([data-signal=""]) .bubble .label:after{
+ background:radial-gradient(circle at 34% 24%,white 3%,#ffffffa0 12%,rgb(var(--led)) 56%,rgb(var(--led)/.62) 80%);
+ box-shadow:0 0 0 .7px rgb(var(--led)/.7),inset 0 -1px 1px #fff8,0 0 5px rgb(var(--led)/.8),0 0 11px rgb(var(--led)/.45);
+}
+.product .stage:not(.open) {translate:var(--jolt,0) 0}
+body.product[data-finish=a] .stage .shadow canvas:first-child{filter:blur(var(--penumbra,3.5cqw));opacity:var(--cast-alpha,.26)}
+body.product[data-finish=a] .stage .shadow:after{
+ background:radial-gradient(ellipse closest-side,transparent 71%,#7adde637 79%,#50c6fb86 85%,#a1dff641 91%,transparent);
+ filter:blur(1.2cqw)
+}
+body.product .stage .transmitter{inset:0 auto auto 50%;height:95%;width:auto;aspect-ratio:1;mix-blend-mode:screen}
+.product .stage.open .transmitter,.product .stage .transmitter[hidden]{display:none}
+.product .transmitter i{position:absolute;left:var(--ax);top:var(--ay);translate:-50% -50%;width:17%;aspect-ratio:1;border-radius:50%}
+.product[data-signal]:not([data-signal=""]) .transmitter i{background:radial-gradient(circle,#fff7,rgb(var(--led)/.65) 34%,transparent 72%)}
+.product .shadow:not(.posed):before{
+ content:'';position:absolute;left:var(--ax);top:var(--ay);width:24%;height:24%;translate:-24% -17%;
+ background:radial-gradient(closest-side,#ff91c745,transparent 100%);filter:blur(1.3cqw)
+}
+.product .room.small{box-shadow:0 0 1.6cqw .25cqw rgb(212 240 255 / calc(var(--lcd,.7) * .75)),0 0 4.2cqw rgb(149 207 255 / calc(var(--lcd,.6) * .68))}
+.product .room.small:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 4cqw rgb(187 236 255 / calc(.2 + .55 * var(--pulse,0)));border-radius:inherit}
+.product .room .knock{position:absolute;translate:-50% -50%;width:14%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 8px 2px #fff,inset 0 0 8px #fffd;z-index:2}
+.product .room:not(.small) .knock,.product .room .knock[hidden]{display:none}
+@keyframes lamp-breathe{0%,100%{opacity:.55}45%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .product[data-signal=letter] .bubble .label:after,.product[data-signal=letter] .transmitter i{animation:lamp-breathe 2.3s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+ body.product #family nav .lens,body.product #family nav button,body.product .stage,body.product main button,body.product .switch a{transition:none!important;translate:none!important}
+}
+
+/* The face stays optically flat. The curved cuts and sidewalls are meshed. */
+body.product[data-finish=a] main button.bubble{
+ padding:clamp(16px,4.7cqw,22px) 8.1cqw clamp(18px,5.1cqw,24px);
+ max-width:96%;border-radius:99px;gap:6px;margin-block:34px 32px;
+ color:#192e47;min-width:68%;overflow-wrap:anywhere;
+}
+body.product[data-finish=a] main button.bubble.etched{
+ isolation:isolate;overflow:visible;background:none;box-shadow:none;transition:none;border:0;
+}
+body.product[data-finish=a] main button.bubble.etched::before{display:none}
+body.product main button.bubble.etched canvas{
+ position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);pointer-events:none;z-index:-1
+}
+body.product[data-finish=a] main button.bubble.etched .label{color:#155477}
+.product .bubble.etched[data-burst=true] .label:before{content:'重要';font-size:.88em;color:#a1361b;order:1;margin-left:3px}
+.product .bubble.etched[data-ink=inside]>span{color:#213d5e;text-shadow:-1px -1px 1px rgba(var(--dye-plate),.48),.6px .8px 0 #fffd}
+.product .bubble.etched>span{will-change:transform}
