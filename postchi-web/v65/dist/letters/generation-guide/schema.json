@@ -1,0 +1,696 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "date",
+    "state",
+    "productionReady",
+    "activePromptVersion",
+    "activeQaVersion",
+    "consecutivePasses",
+    "requiredPasses",
+    "autoSelect",
+    "title",
+    "sourceSha256",
+    "sections",
+    "references",
+    "prompt",
+    "qa"
+  ],
+  "properties": {
+    "version": {
+      "const": "v0.3"
+    },
+    "date": {
+      "const": "2026-12-31"
+    },
+    "state": {
+      "const": "draft"
+    },
+    "productionReady": {
+      "const": false
+    },
+    "activePromptVersion": {
+      "const": "G01.illustration.v0.3"
+    },
+    "activeQaVersion": {
+      "const": "QA-02"
+    },
+    "consecutivePasses": {
+      "const": 0
+    },
+    "requiredPasses": {
+      "const": 2
+    },
+    "autoSelect": {
+      "const": false
+    },
+    "title": {
+      "const": "05　画像生成ガイドライン"
+    },
+    "sourceSha256": {
+      "const": "b26cfa108e1454a2c39cd312ed627c05e9120079b2abb2bd6681c4095dbfa8b9"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.1　生成してよい素材と必須条件"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.2　公式キャラ三面図・個体識別の見本"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.3　トーン＆マナー・色彩・質感・照明"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.4　構図・画角・余白・縮小表示"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.5　場面別の参照画像と再現条件"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.6　一つの思い出内での画風統一"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.7　異なる思い出の画風バリエーション"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.8　固定プロンプト・可変欄・除外指示"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.9　良い例／悪い例・合否判定"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "properties": {
+            "title": {
+              "const": "5.10　検証・失敗時のフォールバック"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "03",
+        "R01",
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "properties": {
+        "03": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "path",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "alt": {
+              "const": "03　公式Nebulaの正面・側面・背面。足元をそろえ、頭身・太い耳・一続きの尾を比較。"
+            },
+            "path": {
+              "const": "/letters/generation-guide/v0.3/images/Nebula-Views.png"
+            },
+            "sha256": {
+              "const": "833f5bebe4cd62c177bd800348b66e08ebecb16d9ce5f789d304ca797c30229d"
+            },
+            "width": {
+              "const": 1770
+            },
+            "height": {
+              "const": 510
+            }
+          }
+        },
+        "R01": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "path",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "alt": {
+              "const": "R01　紺の前景、紫の稜線、湖の反射と暖かな火。画風だけの見本。旧猫の球状の尾は継承しない。"
+            },
+            "path": {
+              "const": "/letters/generation-guide/v0.3/images/R01-v02.png"
+            },
+            "sha256": {
+              "const": "d43b8d5a4d1c1a56d994533ad4457d570a445317631fc9279249340c9a158984"
+            },
+            "width": {
+              "const": 880
+            },
+            "height": {
+              "const": 340
+            }
+          }
+        },
+        "F01": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "path",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "alt": {
+              "const": "F01　海。橙の空と冷たい水の境。大きな日輪や船は加えない。"
+            },
+            "path": {
+              "const": "/letters/generation-guide/v0.3/images/F01-v02.jpg"
+            },
+            "sha256": {
+              "const": "ede155d1b7c3a430bb4b71c734979de5c6f0bb6527fcc6950c93927293cdf876"
+            },
+            "width": {
+              "const": 1200
+            },
+            "height": {
+              "const": 900
+            }
+          }
+        },
+        "F02": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "path",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "alt": {
+              "const": "F02　森と湖。右岸に立つ役は文章上だけの設定。元の風景図に人物は含まれない。"
+            },
+            "path": {
+              "const": "/letters/generation-guide/v0.3/images/F02-v02.jpg"
+            },
+            "sha256": {
+              "const": "3797546c33a4ba1ccf77abc0752e0fb29d52f8b69337a2d6952a92f8b42cb3cb"
+            },
+            "width": {
+              "const": 1200
+            },
+            "height": {
+              "const": 900
+            }
+          }
+        },
+        "F03": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "path",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "alt": {
+              "const": "F03　夜の街。右に点灯窓が三つ、左の低い位置に一つ。看板や灯りを追加しない。"
+            },
+            "path": {
+              "const": "/letters/generation-guide/v0.3/images/F03-v02.jpg"
+            },
+            "sha256": {
+              "const": "b98d3703815ede632f02309e9c291888534c59b9a8e8139148a6378faa856626"
+            },
+            "width": {
+              "const": 1200
+            },
+            "height": {
+              "const": 900
+            }
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "activeStyle",
+        "inactiveStyles",
+        "styleLock",
+        "order",
+        "separator",
+        "fixed",
+        "scene",
+        "negative",
+        "referenceRoles",
+        "cases",
+        "assembledF02",
+        "unknownRoleText"
+      ],
+      "properties": {
+        "version": {
+          "const": "G01.illustration.v0.3"
+        },
+        "activeStyle": {
+          "const": "basic"
+        },
+        "inactiveStyles": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "const": "pixel"
+            },
+            {
+              "const": "colored_pencil"
+            }
+          ],
+          "items": false
+        },
+        "styleLock": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "const": "styleId"
+            },
+            {
+              "const": "styleVersion"
+            },
+            {
+              "const": "material"
+            },
+            {
+              "const": "palette"
+            },
+            {
+              "const": "characterRef"
+            }
+          ],
+          "items": false
+        },
+        "order": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "const": "fixed"
+            },
+            {
+              "const": "scene"
+            },
+            {
+              "const": "negative"
+            },
+            {
+              "const": "roleText"
+            }
+          ],
+          "items": false
+        },
+        "separator": {
+          "const": "\n\n"
+        },
+        "fixed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "properties": {
+            "F01": {
+              "type": "string",
+              "minLength": 1
+            },
+            "F02": {
+              "type": "string",
+              "minLength": 1
+            },
+            "F03": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "negative": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceRoles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "R01",
+            "F01",
+            "F02",
+            "F03",
+            "03"
+          ],
+          "properties": {
+            "R01": {
+              "const": "画風のみ"
+            },
+            "F01": {
+              "const": "海の事実と構図"
+            },
+            "F02": {
+              "const": "湖の事実と構図"
+            },
+            "F03": {
+              "const": "街の事実と構図"
+            },
+            "03": {
+              "const": "Nebula公式三面図・個体のみ"
+            }
+          }
+        },
+        "cases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "F01",
+            "F02",
+            "F03"
+          ],
+          "properties": {
+            "F01": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "orderedRefs",
+                "roleText",
+                "complete"
+              ],
+              "properties": {
+                "orderedRefs": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "R01"
+                    },
+                    {
+                      "const": "F01"
+                    }
+                  ],
+                  "items": false
+                },
+                "roleText": {
+                  "const": null
+                },
+                "complete": {
+                  "const": false
+                }
+              }
+            },
+            "F02": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "orderedRefs",
+                "roleText",
+                "complete"
+              ],
+              "properties": {
+                "orderedRefs": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "R01"
+                    },
+                    {
+                      "const": "F02"
+                    },
+                    {
+                      "const": "03"
+                    }
+                  ],
+                  "items": false
+                },
+                "roleText": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "complete": {
+                  "const": true
+                }
+              }
+            },
+            "F03": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "orderedRefs",
+                "roleText",
+                "complete"
+              ],
+              "properties": {
+                "orderedRefs": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "R01"
+                    },
+                    {
+                      "const": "F03"
+                    }
+                  ],
+                  "items": false
+                },
+                "roleText": {
+                  "const": null
+                },
+                "complete": {
+                  "const": false
+                }
+              }
+            }
+          }
+        },
+        "assembledF02": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unknownRoleText": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "const": "F01"
+            },
+            {
+              "const": "F03"
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "required",
+        "maxAttempts",
+        "attemptsPerScene",
+        "prior",
+        "priorPassed",
+        "productionApproved"
+      ],
+      "properties": {
+        "version": {
+          "const": "QA-02"
+        },
+        "required": {
+          "const": 6
+        },
+        "maxAttempts": {
+          "const": 6
+        },
+        "attemptsPerScene": {
+          "const": 2
+        },
+        "prior": {
+          "const": "QA-01"
+        },
+        "priorPassed": {
+          "const": false
+        },
+        "productionApproved": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
