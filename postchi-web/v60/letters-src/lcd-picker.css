@@ -1,0 +1,13 @@
+/* Inherit the original wallet's grid, ink, header, rhythm and back control. */
+.lcd-picker .lcd-options{display:flex;align-items:center;justify-content:center;height:5.52cqw;width:94%;flex:none}
+.lcd-picker .lcd-options button{position:relative;min-width:44px;height:44px;flex:none;border:0;padding:0;background:none;white-space:nowrap;touch-action:manipulation}
+.lcd-picker .lcd-options button:focus-visible{outline:2px solid #1b4763;outline-offset:-3px}
+.lcd-picker .lcd-options .lcd-action{
+ font:700 clamp(17px,2.84cqw,25px)/1.15 var(--seed);letter-spacing:.06em;
+ color:#193f5a;gap:.23em;min-width:52%;text-shadow:0 0 2px #ffffffcc}
+.lcd-picker .lcd-action::after{content:"";position:absolute;bottom:0;width:17px;height:3px;background:#dd2a64;left:50%;transform:translateX(-50%)}
+.lcd-picker .lcd-step svg{width:clamp(16px,2.6cqw,22px);height:auto}
+.lcd-picker .lcd-year{font-size:clamp(2.75px,.45cqw,4px)}
+.lcd-picker .lcd-year svg{height:8em}
+.lcd-picker .lcd-position{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.lcd-picker[data-key=people] .purse svg path:last-child{display:none}

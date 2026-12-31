@@ -1,0 +1,8 @@
+dialog{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:0;margin:0;border:none;color:inherit;overflow:hidden;overscroll-behavior:contain}
+dialog::backdrop{background:#f1f3f6}
+.page{font-family:var(--seed);overscroll-behavior:contain}
+#chapters{position:absolute;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));min-height:44px;width:60px;font-size:13px}
+#chapters[hidden]{display:none}
+@media(max-height:680px){#chapters{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:520px){#chapters{position:static}}
+@media(max-width:360px){.read section{padding:25px}.read .diagram span{padding:6px;font-size:13px}.read .head{font-size:23px}}
