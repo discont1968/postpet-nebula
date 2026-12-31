@@ -1,0 +1,21 @@
+/* The receiver reuses the rotating lens and the LCD's existing clipping plane. */
+body.product[data-sample-letter=pending] .stage .transmitter i{
+ background:radial-gradient(circle,#fff9,rgb(255 57 146/.62) 33%,transparent 69%);
+ animation:lamp-breathe 2.3s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){
+ body.product[data-sample-letter=pending] .stage .transmitter i{animation:none}
+}
+.hand-lcd[data-delivery] .touch-room{position:relative;cursor:pointer}
+.room>.arrival-scene,.hand-lcd[data-delivery] .arrival-scene{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;
+}
+.room:has(>.arrival-scene) .voice,.playing .turn:has(.hand-lcd[data-delivery]) .voice{visibility:hidden}
+
+/* Isolate LCD dirt from the translucent case and its shadow. */
+.hand-lcd[data-delivery] .arrival-scene{contain:paint}
+
+/* Pause the idle 3px drift at its current position, as on a physical press. */
+body.product .viewer .playing .turn:has(.hand-lcd[data-delivery]){
+ animation-play-state:paused
+}
